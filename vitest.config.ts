@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vitest/config";
+import RequireSelectedTests from "./src/test/require-selected-tests.ts";
 
 function getVersion(): string {
 	const pkg = JSON.parse(readFileSync(path.resolve(import.meta.dirname, "package.json"), "utf-8"));
@@ -21,6 +22,7 @@ export default defineConfig({
 		setupFiles: ["./src/test/setup.ts"],
 		include: ["src/**/*.{test,spec}.{ts,tsx}"],
 		exclude: ["node_modules/**", "dist/**", "tests/e2e/**"],
+		reporters: ["default", new RequireSelectedTests()],
 		coverage: {
 			provider: "v8",
 			// AST-aware remapping is built into vitest v4+; no opt-in needed.
