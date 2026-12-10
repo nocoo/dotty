@@ -62,7 +62,7 @@ bun run build
 bun run preview
 ```
 
-构建结果在 `dist/`。部署到静态主机时，为 React Router 配置回退到 `index.html`。仓库的 [Cloudflare 配置](wrangler.toml)已设置 SPA 回退，现有[部署工作流](.github/workflows/release.yml)使用这些静态资源。
+构建产物（Build Output v1）位于 `.cloudflare/output/`（静态资源在 `.cloudflare/output/v1/workers/default/assets/`）。部署到静态主机时，为 React Router 配置回退到 `index.html`。仓库的 [Cloudflare 配置](cloudflare.config.ts)已设置 SPA 回退，现有[部署工作流](.github/workflows/pipeline.yml)使用 `cf` CLI 发布构建产物。
 
 `src/models/` 保存计算逻辑，`src/viewmodels/` 组合数据与界面状态，`src/i18n/locales/` 保存中英文文案。`/api/live` 由 Vite 开发服务器提供，并在构建时输出 `api/live.json` 供生产静态托管；它返回状态和版本，不承载业务数据。
 

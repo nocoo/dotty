@@ -27,3 +27,10 @@ playwright/.cache
 *.njsproj
 *.sln
 *.sw?
+
+# Cloudflare
+.cloudflare/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

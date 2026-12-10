@@ -62,7 +62,7 @@ bun run build
 bun run preview
 ```
 
-The build output is `dist/`. Configure static hosting to fall back to `index.html` for React Router. The repository's [Cloudflare configuration](../wrangler.toml) already enables SPA fallback, and its existing [deployment workflow](../.github/workflows/release.yml) publishes these static assets.
+The Build Output v1 artifact is emitted to `.cloudflare/output/` (static assets under `.cloudflare/output/v1/workers/default/assets/`). Configure static hosting to fall back to `index.html` for React Router. The repository's [Cloudflare configuration](../cloudflare.config.ts) already enables SPA fallback, and its existing [deployment workflow](../.github/workflows/pipeline.yml) publishes the prebuilt output via the `cf` CLI.
 
 `src/models/` contains calculations, `src/viewmodels/` combines data with presentation state, and `src/i18n/locales/` contains Chinese and English strings. `/api/live` exists only in the Vite development server; it is not a production business API.
 
