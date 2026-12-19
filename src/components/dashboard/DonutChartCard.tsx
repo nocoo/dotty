@@ -1,6 +1,7 @@
 import { Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Pie, PieChart, ResponsiveContainer } from "recharts";
+
 import { CHART_COLORS } from "@/lib/palette";
 
 const data = [

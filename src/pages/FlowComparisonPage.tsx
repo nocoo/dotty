@@ -1,6 +1,7 @@
 import { Activity, ArrowLeftRight, BarChart3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+
 import { PixelBarChart } from "@/components/PixelBarChart";
 import { chartAxis, chartNegative, chartPositive } from "@/lib/palette";
 import { useFlowComparisonViewModel } from "@/viewmodels/useFlowComparisonViewModel";

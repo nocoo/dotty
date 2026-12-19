@@ -11,8 +11,9 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+
 import { PixelBarChart } from "@/components/PixelBarChart";
-import { CHART_COLORS, chart, chartAxis, chartNegative, chartPositive } from "@/lib/palette";
+import { chart, CHART_COLORS, chartAxis, chartNegative, chartPositive } from "@/lib/palette";
 
 // ── View Model — mock data ──
 

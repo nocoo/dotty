@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Line, LineChart as RechartsLineChart, ResponsiveContainer } from "recharts";
+
 import { CHART_COLORS } from "@/lib/palette";
 
 const sparkData = [

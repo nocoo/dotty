@@ -2,12 +2,14 @@ import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation } from "react-router";
+
 import { AppSidebar } from "@/components/AppSidebar";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
+
 import { HeaderTooltip, HexlyLink } from "./header-links";
 
 // Map route paths to i18n keys for page titles
@@ -67,7 +69,6 @@ export function DashboardLayout() {
 	const section = t(sectionKey);
 
 	// Close mobile sidebar on route change: pathname is the intentional trigger.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger, not a value used inside
 	useEffect(() => {
 		setMobileOpen(false);
 	}, [location.pathname]);

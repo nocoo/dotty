@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer } from "recharts";
+
 import { CHART_COLORS, chartAxis } from "@/lib/palette";
 
 const radarData = [

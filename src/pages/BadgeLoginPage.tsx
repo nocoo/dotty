@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+
 import { DottyLogo } from "@/components/DottyLogo";
 
 function Barcode() {

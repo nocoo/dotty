@@ -8,6 +8,7 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+
 import { CHART_COLORS, chartAxis } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 

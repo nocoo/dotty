@@ -1,5 +1,6 @@
 import { Activity, Clock, Flame, Footprints, Heart, Moon, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { BarChartWidget } from "@/components/dashboard/BarChartWidget";
 import { DateNavigationWidget } from "@/components/dashboard/DateNavigationWidget";
 import { HeatmapCalendar, heatmapColorScales } from "@/components/dashboard/HeatmapCalendar";
@@ -8,7 +9,7 @@ import { DonutChartWidget } from "@/components/dashboard/PieChartWidget";
 import { SlotBarChart } from "@/components/dashboard/SlotBarChart";
 import { StatCardWidget, StatGrid } from "@/components/dashboard/StatCardWidget";
 import { TimelineWidget } from "@/components/dashboard/TimelineWidget";
-import { CHART_COLORS, chart } from "@/lib/palette";
+import { chart, CHART_COLORS } from "@/lib/palette";
 
 // ── View Model ──
 

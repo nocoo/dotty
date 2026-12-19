@@ -1,6 +1,7 @@
 import { BarChart3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
+
 import { chart, chartAxis } from "@/lib/palette";
 
 const data = [

@@ -14,6 +14,7 @@ import {
 	Zap,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { BarChartWidget } from "@/components/dashboard/BarChartWidget";
 import { DateNavigationWidget } from "@/components/dashboard/DateNavigationWidget";
 import { HeatmapCalendar, heatmapColorScales } from "@/components/dashboard/HeatmapCalendar";

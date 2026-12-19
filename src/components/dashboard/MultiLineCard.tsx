@@ -6,6 +6,7 @@ import {
 	Tooltip,
 	XAxis,
 } from "recharts";
+
 import { CHART_COLORS, chartAxis } from "@/lib/palette";
 
 const data = [

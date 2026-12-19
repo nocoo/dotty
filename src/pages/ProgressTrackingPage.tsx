@@ -1,5 +1,6 @@
 import { BarChart3, LayoutGrid, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { PixelBarChart } from "@/components/PixelBarChart";
 import { useProgressTrackingViewModel } from "@/viewmodels/useProgressTrackingViewModel";
 
