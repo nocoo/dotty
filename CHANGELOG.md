@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.8] - 2026-12-19
+
+### Changed
+
+- Migrated toolchain from Biome, Vitest, standalone TypeScript, and Husky/`lint-staged` to Bun `1.5.0` native `bun fmt`, `bun lint`, `bun check`, `bun test`, `bunfig.toml`, and `.githooks/`.
+- Added `tsconfig.test.json` and `@types/bun`; removed `biome.json`, `vitest.config.ts`, and `src/test/require-selected-tests{,.test}.ts`.
+- Bumped `nocoo/base-ci` pin to `v2026.28` (`75d55d9`) and migrated CI quality slots to `bun-check`, `bun-lint-fmt`, and `bun-test` with `install-policy: blocked`.
+- Updated `AGENTS.md` and reformatted files with `bun fmt`.
+
 ## [1.3.7] - 2026-12-18
 
 ### Changed
