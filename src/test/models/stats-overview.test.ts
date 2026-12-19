@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { changeToColorClass, classifyChange } from "@/models/stats-overview";
 
 describe("stats-overview model", () => {

@@ -1,5 +1,6 @@
 import { Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { cn } from "@/lib/utils";
 
 // Deterministic pseudo-random sparkline data (24 bars)

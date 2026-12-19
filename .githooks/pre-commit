@@ -1,6 +1,8 @@
+#!/bin/sh
 # === Quality Gate: pre-commit ===
-# L1: typecheck, lint, unit coverage, staged secrets — Git index snapshot, not working tree.
-set -e
+# L1: format, lint, typecheck, unit coverage, staged secrets — Git index snapshot for typecheck/tests.
+set -eu
+
 command -v git >/dev/null 2>&1 || {
 	echo "pre-commit: git is required" >&2
 	exit 1
@@ -29,10 +31,13 @@ trap "exit 130" INT
 trap "exit 143" TERM
 trap "exit 129" HUP
 
+# gitleaks reads the commit index. Strip Git's hook environment only after staged checks.
+gitleaks git --staged --no-banner --redact
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+
 snapshot=$(mktemp -d "${TMPDIR:-/tmp}/dotty-index-XXXXXX")
-# gitleaks reads the commit index. Strip Git's hook environment only after it.
-gitleaks protect --staged --no-banner
-git checkout-index --all --prefix="$snapshot/"
+git checkout-index --all --force --prefix="$snapshot/"
 repo=$(git rev-parse --show-toplevel)
 
 if [ ! -d "$repo/node_modules" ]; then
@@ -54,7 +59,7 @@ for entry in "$repo/node_modules"/*; do
 	ln -s "$entry" "$snapshot/node_modules/${entry##*/}"
 done
 ln -s "$repo/node_modules/.bin" "$snapshot/node_modules/.bin"
-mkdir -p "$snapshot/node_modules/.vite" "$snapshot/node_modules/.vitest" "$snapshot/.cache"
+mkdir -p "$snapshot/.cache"
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
 unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 export XDG_CACHE_HOME="$snapshot/.cache"
@@ -62,6 +67,6 @@ export XDG_STATE_HOME="$snapshot/.cache"
 PATH="$snapshot/node_modules/.bin:$PATH"
 cd "$snapshot"
 
-bun run typecheck
-bun run lint
+bun run cf:typegen
+bun check --no-script -b
 bun run test:coverage

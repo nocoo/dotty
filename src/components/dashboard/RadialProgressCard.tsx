@@ -1,7 +1,8 @@
 import { Goal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { RadialBar, RadialBarChart, ResponsiveContainer } from "recharts";
-import { CHART_COLORS, chart } from "@/lib/palette";
+
+import { chart, CHART_COLORS } from "@/lib/palette";
 
 const goal = 10000;
 const saved = 6800;

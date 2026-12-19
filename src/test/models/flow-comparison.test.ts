@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import type { FlowEntry } from "@/models/flow-comparison";
 import { computeFlowSummary, deriveNetFlow } from "@/models/flow-comparison";
 

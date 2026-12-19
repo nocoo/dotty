@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ResponsiveContainer, Sankey, Tooltip } from "recharts";
+
 import { CHART_COLORS } from "@/lib/palette";
 
 const data = {

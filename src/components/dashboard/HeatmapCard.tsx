@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+
 import { HeatmapCalendar, heatmapColorScales } from "@/components/dashboard/HeatmapCalendar";
 
 const heatmapData = Array.from({ length: 365 }).map((_, i) => {

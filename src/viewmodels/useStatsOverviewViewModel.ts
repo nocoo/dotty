@@ -2,6 +2,7 @@
 // Composes model logic with data source — View consumes this hook only.
 
 import { useMemo } from "react";
+
 import { analyticsStats } from "@/data/mock";
 import { changeToColorClass, classifyChange } from "@/models/stats-overview";
 

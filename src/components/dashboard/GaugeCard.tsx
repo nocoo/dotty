@@ -1,6 +1,7 @@
 import { Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PolarAngleAxis, RadialBar, RadialBarChart, ResponsiveContainer } from "recharts";
+
 import { chart } from "@/lib/palette";
 
 const score = 742;

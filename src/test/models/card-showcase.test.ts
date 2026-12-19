@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { computeUtilization, deriveColorScheme, formatBalance } from "@/models/card-showcase";
 
 describe("card-showcase model", () => {

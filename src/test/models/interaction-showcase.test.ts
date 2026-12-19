@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { ALL_TOAST_VARIANTS, toastVariantLabel } from "@/models/interaction-showcase";
 import type { ToastVariant } from "@/models/types";
 

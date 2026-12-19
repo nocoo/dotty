@@ -1,5 +1,6 @@
 import { PiggyBank } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { PixelBarChart } from "@/components/PixelBarChart";
 
 const data = [

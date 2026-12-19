@@ -1,6 +1,7 @@
 import { Activity } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Line, LineChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+
 import { chartAxis, chartPrimary } from "@/lib/palette";
 
 const data = [
