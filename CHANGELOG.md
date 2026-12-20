@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.9] - 2026-12-21
+
+### Changed
+
+- Switch Vite React plugin from `@vitejs/plugin-react-swc` to `@vitejs/plugin-react` `6.3.1` (Oxc) and remove `@swc/core`.
+- Routine dependency updates (`vite` 8.4.4, `@cloudflare/vite-plugin` 2.2.0, `cf` 1.2.0, `react-router` 8.5.5, `lucide-react` 1.94.0, `@playwright/test` 1.66.1, `tw-animate-css` 1.5.0, `i18next-browser-languagedetector` 8.3.2, and `@radix-ui/*` packages).
+
 ## [1.3.8] - 2026-12-19
 
 ### Changed
