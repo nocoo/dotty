@@ -86,7 +86,7 @@ Tests use Vitest, jsdom, and Testing Library with local sample data and need no 
 | Area                    | Implementation                                                        |
 | ----------------------- | --------------------------------------------------------------------- |
 | Application and routing | React, TypeScript, React Router                                       |
-| Build and styling       | Vite, SWC, Tailwind CSS, Radix UI                                     |
+| Build and styling       | Vite, Oxc, Tailwind CSS, Radix UI                                     |
 | Charts and localization | Recharts, PixelBarChart, i18next / react-i18next                      |
 | Development and hosting | Bun, Biome, Vitest, Testing Library, Cloudflare Workers static assets |
 

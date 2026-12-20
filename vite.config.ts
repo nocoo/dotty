@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 import { defineConfig, type PluginOption } from "vite";
 
 function getVersion(): string {

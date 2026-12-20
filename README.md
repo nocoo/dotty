@@ -86,7 +86,7 @@ bun run preview
 | 部分         | 实现                                                             |
 | ------------ | ---------------------------------------------------------------- |
 | 应用与路由   | React、TypeScript、React Router                                  |
-| 构建与样式   | Vite、SWC、Tailwind CSS、Radix UI                                |
+| 构建与样式   | Vite、Oxc、Tailwind CSS、Radix UI                                |
 | 图表与国际化 | Recharts、PixelBarChart、i18next / react-i18next                 |
 | 开发与托管   | Bun、Biome、Vitest、Testing Library、Cloudflare Workers 静态资源 |
 
