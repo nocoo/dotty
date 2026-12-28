@@ -6,7 +6,7 @@ Docs: [README](README.md) · [Accessibility Audit](docs/accessibility-audit.md) 
 ## Commands & Pitfalls
 
 - Local dev: `https://dotty.dev.hexly.ai` (`127.0.0.1:7002`, not `7017`) via `bun run dev` or `cf dev`; no `.env` or backend credentials required.
-- `bun run build` (`cf build`) emits Build Output v1 to `.cloudflare/output/v1/workers/default/` (including `assets/api/live.json`); `bun run typecheck` (`cf workers types && bun check --no-script -p tsconfig.app.json && bun check --no-script -p tsconfig.node.json && bun check --no-script -p tsconfig.test.json`) alone does not build the SPA.
+- `bun run build` (`cf build`) emits Build Output v1 to `.cloudflare/output/v1/workers/default/` (including `assets/live.json` and `assets/api/live.json`); `bun run typecheck` (`cf workers types && bun check --no-script -p tsconfig.app.json && bun check --no-script -p tsconfig.node.json && bun check --no-script -p tsconfig.test.json`) alone does not build the SPA.
 - `bun run check` runs `bun fmt --check --no-script`, `bun lint --no-script --max-warnings=0`, and `bun run typecheck`.
 - `bun run test` / `bun run test:coverage` run `bun test` with `jsdom` preloaded in `src/test/setup.ts` (`root = "./src/test"` keeps `tests/e2e/` out of unit runs); `src/test/setup.ts` sets `document.visibilityState = "visible"` and stubs `window.matchMedia`.
 - `bun run cf:typegen` runs `cf workers types` into `.cloudflare/types/index.d.ts`; `bun run deploy:check` runs `cf deploy --prebuilt --dry-run` against `.cloudflare/output`.
@@ -16,7 +16,7 @@ Docs: [README](README.md) · [Accessibility Audit](docs/accessibility-audit.md) 
 
 - Static SPA backed by `src/data/mock.ts` with no D1, backend, or real auth; never describe demo forms as production login.
 - `package.json` `version` is authoritative, injected as `__APP_VERSION__` in Vite (`vite.config.ts`).
-- `/api/live` runs via Vite middleware in dev and `assets/api/live.json` via `worker.js` in prod; preserve `{ status, version }` and `Cache-Control: no-store`.
+- For `/live.json` or `/api/live` and monitoring setup, use `system1-live`. Static `assets/live.json` is served directly by Cloudflare Static Assets (0 Worker invocation, `runWorkerFirst: ["/api/live"]`) with `Cache-Control: no-store` and `X-Robots-Tag: noindex`; `/api/live` remains active via `worker.js` + `assets/api/live.json` during migration.
 - Cloudflare Worker `theme-dotty` (`cloudflare.config.ts`) serves Build Output v1 assets (`.cloudflare/output`) with SPA fallback (`runWorkerFirst: ["/api/live"]`).
 - MVVM boundary: `src/viewmodels/` has no View/DOM imports and `src/pages/` stays thin; `src/models/`, `src/viewmodels/`, `src/lib/` hold logic.
 - Preserve the cold-gray palette, squared frame/rounded-card hierarchy, pixel charts, and bilingual EN/ZH copy (`src/i18n/locales/`).
