@@ -11,15 +11,21 @@ function getVersion(): string {
 	return pkg.version as string;
 }
 
-/** Dev middleware and production static GET /live.json and /api/live */
-function apiLivePlugin(): PluginOption {
+/** Dev middleware and production static GET /live.json (with /api/live 301 redirect) */
+function staticLivePlugin(): PluginOption {
 	const body = JSON.stringify({ status: "ok", version: getVersion() });
 	return {
-		name: "api-live",
+		name: "static-live",
 		configureServer(server) {
 			server.middlewares.use((req, res, next) => {
 				const pathname = new URL(req.url ?? "/", "http://localhost").pathname;
-				if (pathname !== "/api/live" && pathname !== "/live.json") return next();
+				if (pathname === "/api/live") {
+					res.statusCode = 301;
+					res.setHeader("Location", "/live.json");
+					res.end();
+					return;
+				}
+				if (pathname !== "/live.json") return next();
 				res.setHeader("Content-Type", "application/json; charset=utf-8");
 				res.setHeader("Cache-Control", "no-store");
 				res.setHeader("X-Robots-Tag", "noindex");
@@ -29,7 +35,6 @@ function apiLivePlugin(): PluginOption {
 		generateBundle() {
 			if (this.environment.name !== "client") return;
 			this.emitFile({ type: "asset", fileName: "live.json", source: body });
-			this.emitFile({ type: "asset", fileName: "api/live.json", source: body });
 		},
 	};
 }
@@ -47,7 +52,7 @@ export default defineConfig(() => ({
 			overlay: false,
 		},
 	},
-	plugins: [tailwindcss(), react(), apiLivePlugin(), cloudflare()],
+	plugins: [tailwindcss(), react(), staticLivePlugin(), cloudflare()],
 	resolve: {
 		alias: {
 			"@": path.resolve(import.meta.dirname, "./src"),
