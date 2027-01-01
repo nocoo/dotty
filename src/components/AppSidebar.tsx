@@ -260,7 +260,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
 		<aside
 			className={cn(
 				"sticky top-0 flex h-screen shrink-0 flex-col bg-sidebar border-r border-sidebar-border transition-all duration-300 ease-in-out",
-				collapsed ? "w-[68px] overflow-y-hidden" : "w-[260px] overflow-hidden",
+				collapsed ? "w-[68px] overflow-hidden" : "w-[260px] overflow-hidden",
 			)}
 		>
 			{collapsed ? (
