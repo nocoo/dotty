@@ -55,7 +55,8 @@
 	"language": {
 		"label": "Language",
 		"en": "English",
-		"zh": "Chinese"
+		"zh": "Chinese",
+		"vi": "Vietnamese"
 	},
 	"nav": {
 		"blocks": "Blocks",
