@@ -38,7 +38,7 @@ export function DateNavigationWidget({
 	className,
 }: DateNavigationProps) {
 	const { t, i18n } = useTranslation();
-	const locale = i18n.language === "zh" ? "zh-CN" : "en-US";
+	const locale = { zh: "zh-CN", vi: "vi-VN" }[i18n.language] ?? "en-US";
 	const resolvedTodayLabel = todayLabel ?? t("common.today");
 	const isToday = isSameDay(selectedDate, new Date());
 

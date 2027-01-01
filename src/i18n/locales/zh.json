@@ -55,7 +55,8 @@
 	"language": {
 		"label": "语言",
 		"en": "English",
-		"zh": "中文"
+		"zh": "中文",
+		"vi": "越南语"
 	},
 	"nav": {
 		"blocks": "区块",

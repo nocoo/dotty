@@ -14,6 +14,7 @@ import { HeaderTooltip } from "./header-links";
 const LANGUAGES = [
 	{ value: "en", label: "language.en" },
 	{ value: "zh", label: "language.zh" },
+	{ value: "vi", label: "language.vi" },
 ] as const;
 
 export function LanguageToggle() {

@@ -3,6 +3,7 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
 import en from "./locales/en.json";
+import vi from "./locales/vi.json";
 import zh from "./locales/zh.json";
 
 i18n
@@ -12,9 +13,10 @@ i18n
 		resources: {
 			en: { translation: en },
 			zh: { translation: zh },
+			vi: { translation: vi },
 		},
 		fallbackLng: "en",
-		supportedLngs: ["en", "zh"],
+		supportedLngs: ["en", "zh", "vi"],
 		interpolation: {
 			escapeValue: false,
 		},
